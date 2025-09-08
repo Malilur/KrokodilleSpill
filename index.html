@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+
+    let number1;
+    let number2;
+    let crocodileBigger = false; 
+    let points = 0;
+
+getNumbers()
+updateView()
+function updateView(){
+    document.getElementById('app').innerHTML = `
+    <div id="number1">${number1}</div>
+    <input id="input" onchange="typeAnswer()">
+    <div id="number2">${number2}</div>
+    <button onclick="submitAnswer()">Submit</button>
+    <button onclick="getNumbers()">Reset</button>
+    <div id="result"></div>
+    <div id="points"></div>
+  `
+}
+
+function getNumbers(){
+    number1 = Math.floor(Math.random() * 10) + 1;
+    number2 = Math.floor(Math.random() * 10) + 1;
+    updateView();
+}
+
+function submitAnswer(){
+    let result = '';
+    if (number1 > number2 && crocodileBigger == true){
+        result = `Riktig!`;
+        points += 1;
+    }
+    else if (number1 > number2 && crocodileBigger == false){
+        result = `Feil...`;
+        points -= 1;
+    }
+    else if (number1 < number2 && crocodileBigger == true){
+        result = `Feil...`;
+        points -= 1;
+    }
+    else if (number1 < number2 && crocodileBigger == false){
+        result = `Riktig!`
+        points += 1;
+    }
+
+    document.getElementById('result').innerHTML = result;
+    document.getElementById('points').innerHTML = `${points} poeng!`;
+}
+
+function typeAnswer(){
+    if (document.getElementById('input').value == '>'){
+        crocodileBigger = true;
+    }
+    else if (document.getElementById('input').value == '<'){
+        crocodileBigger = false;
+    }
+}
+
+
+
+</script>
+
+</body>
+</html>
